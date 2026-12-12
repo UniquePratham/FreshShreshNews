@@ -125,7 +125,13 @@ body {
   border-radius: 999px;
   padding: 0.5rem 2.6rem 0.5rem 1rem;
   font-size: 0.9rem;
-  min-width: 240px;
+  /* A fixed 240px minimum pushed the navbar past the viewport between 992 and
+     about 1100px, where the collapsed menu has already expanded but the row is
+     still narrow. The field now shrinks with the row and only keeps a floor
+     where there is room for it. */
+  width: 100%;
+  min-width: 0;
+  max-width: 260px;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
 }
@@ -137,7 +143,9 @@ body {
 
 .magGlass {
   position: absolute;
-  right: 7.4rem;
+  /* Anchored to the field's right edge, not a magic offset. The old 7.4rem
+     assumed the button's width and drifted as soon as the row narrowed. */
+  right: 3.4rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--brand-red);
@@ -409,6 +417,27 @@ hr {
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
+/* The navbar carries eleven links. They fit at 1280 and above and not below:
+   at 1024 the links alone take 683px of an 835px row, which leaves the search
+   field 58px and pushes the row past the viewport. Collapsing at 1200 rather
+   than Bootstrap's 992 is what actually fits. */
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+
+  .navbar .form-control {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  .magGlass {
+    right: 6.6rem;
+  }
+}
+
 @media (max-width: 991.98px) {
   .navbar .form-control {
     min-width: 0;

@@ -6,6 +6,17 @@ category or language, or search for a word — the accordion updates in place.
 **Live:** <https://freshshreshnews.web.app> (Firebase Hosting)
 **Mirror:** <https://freshshreshnews.vercel.app> (Vercel)
 
+## Screenshots
+
+| Desktop | Mobile |
+|---|---|
+| ![Desktop](docs/screenshots/desktop.png) | ![Mobile](docs/screenshots/mobile.png) |
+
+The layout is responsive from 360px up. The navbar carries eleven links, so it
+collapses to a menu below 1200px rather than Bootstrap's default 992 — at 1024
+the links alone take 683px of an 835px row and push the search field past the
+viewport.
+
 ## How it works
 
 The browser calls a serverless proxy that fetches the Google News RSS feed,

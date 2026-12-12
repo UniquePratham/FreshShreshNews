@@ -1,0 +1,14 @@
+Fix the navbar overflow and add screenshots
+
+The navbar carries eleven links. Bootstrap expands it at 992px, but at 1024 the
+links alone take 683px of an 835px row, which left the search field 58px and
+pushed the row past the viewport. The menu now expands at 1200px, the first
+width that holds it, and the search field shrinks with the row instead of
+holding a fixed 240px minimum.
+
+Verified with no horizontal overflow at 360, 390, 768, 1024, 1280 and 1440, and
+the collapsed menu still opens on a phone.
+
+The README now shows the desktop and mobile layouts.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
