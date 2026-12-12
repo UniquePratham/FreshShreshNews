@@ -68,7 +68,6 @@ node_modules/
 .env.local
 __pycache__/
 
-# Vercel local state (contains project tokens)
+# Vercel local state
 .vercel/
 
-.vercel

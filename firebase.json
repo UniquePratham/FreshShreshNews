@@ -5,12 +5,8 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "api/**",
-      "functions/**",
-      "vercel.json",
       "README.md",
-      "LICENSE",
-      ".env.example"
+      "LICENSE"
     ],
     "headers": [
       {
